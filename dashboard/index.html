@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlight: a horror game in four sites</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Deadlight</h1>
+      <p id="subline">Four dark sites. One flashlight. Stay quiet, stay sane, get out.</p>
+    </div>
+  </div>
+  <nav class="modes" aria-label="Site select">
+    <label class="field">Site
+      <select id="level-select"></select>
+    </label>
+    <button id="restart" class="primary">Restart <kbd>R</kbd></button>
+    <button id="cones" class="ghost">Cones ✓ <kbd>Tab</kbd></button>
+    <button id="sound" class="ghost">Sound ✓</button>
+  </nav>
+</header>
+
+<main id="view">
+  <section class="board-pane">
+    <div class="banner" id="banner"></div>
+    <canvas id="board" width="1008" height="480" aria-label="Site map"></canvas>
+    <div class="board-foot">
+      <span id="objective-line"></span>
+      <span id="status-line"></span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h2>Nerves</h2>
+      <div class="meter sanity"><div class="meter-fill" id="sanity-fill"></div><span class="meter-text" id="sanity-text">steady</span></div>
+      <div class="meter battery"><div class="meter-fill" id="battery-fill"></div><span class="meter-text" id="battery-text">charged</span></div>
+      <div class="meter danger"><div class="meter-fill" id="detect-fill"></div><span class="meter-text" id="detect-text">unseen</span></div>
+      <ul class="stat-list" id="stat-list"></ul>
+    </section>
+
+    <section class="card grow">
+      <h2>What you came for</h2>
+      <div class="kit" id="kit-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Hunters</h2>
+      <ul class="watch-list" id="watch-list"></ul>
+      <ul class="log-list" id="log-list"></ul>
+    </section>
+  </aside>
+</main>
+
+<div id="overlay" class="overlay hidden" role="status">
+  <div class="overlay-card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-note"></p>
+    <div class="overlay-actions">
+      <button id="overlay-again" class="primary">Go back in <kbd>R</kbd></button>
+    </div>
+  </div>
+</div>
+
+<p class="hints">
+  <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows move &middot; <kbd>Shift</kbd> run (loud) &middot;
+  <kbd>C</kbd> crouch (quiet) &middot; mouse aims the light &middot; <kbd>F</kbd> flashlight on/off &middot;
+  <kbd>Click</kbd> or <kbd>Space</kbd> throws a stone &middot; lockers hide you (if it hasn't seen you climb in) &middot;
+  <kbd>1</kbd>&ndash;<kbd>4</kbd> pick a site &middot; <kbd>R</kbd> restart &middot; <kbd>P</kbd> pause &middot; <kbd>Tab</kbd> cones
+</p>
+
+<script src="engine.js"></script>
+<script src="pilot.js"></script>
+<script src="scenarios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
