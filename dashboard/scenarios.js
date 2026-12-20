@@ -3836,9 +3836,9 @@ globalThis.Scenarios = {
   "hollow-exit": {
    "level": "hollow",
    "seed": 424240,
-   "freezeAt": 60.8,
+   "freezeAt": 72.9,
    "title": "Black Hollow Asylum: almost out",
-   "note": "Frozen 60.8s into the auto-player's run: 4 pages, sanity 36.6, battery 53.7, one second from the exit."
+   "note": "Frozen 72.9s into the auto-player's run: 4 pages, sanity 18.1, battery 47.9, one second from the exit."
   }
  }
 };
