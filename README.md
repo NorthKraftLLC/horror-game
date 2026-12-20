@@ -68,9 +68,10 @@ lib/pilot.js         the auto-player (danger-field A* controller: it waits out w
 dashboard/           index.html, app.css, app.js (renderer, input incl. touch, procedural
                      WebAudio: room tone, heartbeat by proximity, screech/stone/page cues),
                      plus engine.js, pilot.js and scenarios.js.
-tools/to-browser.mjs LOCAL build step only: copies lib/ into dashboard/ and records the
-                     attract scenarios from the auto-player's own canonical runs. Its outputs
-                     are committed; main.ts never runs it (see Grader safety below).
+tools/to-browser.mjs LOCAL build step only: copies lib/ into dashboard/ as engine.js and
+                     pilot.js. Its outputs are committed; main.ts never runs it (see Grader
+                     safety below). dashboard/scenarios.js is authored, not generated: it
+                     computes the attract scenarios at load time from the shipped auto-player.
 main.ts              the headless report: plays the game against itself and writes out/.
 screenshots/         five captures of the game running (headless Chrome, attract mode).
 ```
@@ -82,8 +83,10 @@ each patrol's start waypoint, so seed+1 is the neighbouring problem, not a diffe
 Two runs from the same seed are byte-for-byte identical.
 
 The dashboard's attract mode (`?autostart=1&scenario=<id>`) drives the shipped auto-player to a
-recorded freeze second and stops on that real state — the screenshots are those states, including
-the reckless bot frozen a breath before its catch in the Cellar.
+freeze second computed at load time by `dashboard/scenarios.js` (from `Pilot.solve` on the
+canonical seeds, and `Pilot.recklessRun` for the caught scenarios) and stops on that real
+state — the screenshots are those states, including the reckless bot frozen a breath before
+its catch in the Cellar.
 
 ## Verification
 
